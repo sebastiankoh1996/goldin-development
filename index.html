@@ -810,6 +810,19 @@ dialog h2 {
     height: auto;
 }
 .footer-brand .logo .brand-image { width: clamp(185px, 25vw, 245px); }
+.navbar .logo { position: relative; }
+.navbar.scrolled .logo .brand-image {
+    clip-path: polygon(0 0, 100% 0, 100% 20%, 33% 20%, 33% 63%, 100% 63%, 100% 100%, 0 100%);
+}
+.navbar.scrolled .logo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--forest);
+    mask: url("goldin-development-logo.png") center / 100% 100% no-repeat;
+    clip-path: inset(20% 0 37% 33%);
+    pointer-events: none;
+}
 </style>
 </head>
 
