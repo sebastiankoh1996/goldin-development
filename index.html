@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,436 +5,1767 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="GOLDIN Development — Built Beyond Handover.">
 <title>GOLDIN Development | Built Beyond Handover</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css">
+<style>
+:root {
+    --forest: #1C332B;
+    --dark: #12251F;
+    --gold: #B39A67;
+    --ivory: #F6F3EC;
+    --stone: #EAE6DC;
+    --text: #464B44;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', Arial, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: var(--sans);
+    background: var(--ivory);
+    color: var(--forest);
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+h1, h2, h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+}
+
+h1 { font-size: clamp(64px, 8vw, 128px); }
+h2 { font-size: clamp(36px, 4.5vw, 68px); }
+h3 { font-size: clamp(25px, 2.5vw, 36px); }
+
+p {
+    font-size: 16px;
+    line-height: 1.9;
+    font-weight: 300;
+    margin-top: 24px;
+}
+
+.container {
+    max-width: 1440px;
+    padding: 0 7%;
+    margin: auto;
+}
+
+.eyebrow {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    margin-bottom: 28px;
+}
+
+.gold { color: var(--gold); }
+.section { padding: 130px 0; }
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    padding: 18px 26px;
+    border: 1px solid currentColor;
+    background: transparent;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-top: 32px;
+    transition: 0.35s ease;
+}
+
+.btn:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--dark);
+}
+
+.reveal {
+    opacity: 1;
+    transform: none;
+}
+
+.js .reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.js .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* NAVIGATION */
+
+.navbar {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 5%;
+    color: white;
+    transition: background 0.4s, padding 0.4s, color 0.4s;
+}
+
+.navbar.scrolled {
+    background: var(--ivory);
+    color: var(--forest);
+    padding: 17px 5%;
+    box-shadow: 0 2px 20px #00000008;
+}
+
+.logo {
+    font-family: var(--serif);
+    font-size: 31px;
+    letter-spacing: 7px;
+    line-height: 1;
+    display: inline-block;
+}
+
+.logo span {
+    display: block;
+    font-family: var(--sans);
+    font-size: 8px;
+    letter-spacing: 5.5px;
+    margin-top: 10px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 12px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.nav-contact {
+    border: 1px solid currentColor;
+    padding: 12px 20px;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: 0;
+    color: inherit;
+    font-size: 25px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100svh;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    color: white;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--forest);
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    z-index: -2;
+    animation: heroZoom 20s ease-out forwards;
+}
+
+@keyframes heroZoom {
+    from { transform: scale(1.07); }
+    to { transform: scale(1); }
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(90deg, rgba(12,28,22,.72), rgba(12,28,22,.08)),
+        linear-gradient(0deg, rgba(12,28,22,.42), transparent 60%);
+}
+
+.hero-content {
+    padding: 160px 8% 100px;
+    max-width: 1100px;
+}
+
+.hero h1 em {
+    font-weight: 400;
+    color: #E3D1AA;
+}
+
+.hero p {
+    max-width: 470px;
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+.hero .eyebrow {
+    color: #E3D1AA;
+}
+
+.hero-index {
+    position: absolute;
+    right: 5%;
+    bottom: 40px;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* INTRODUCTION */
+
+.introduction {
+    text-align: center;
+    padding: 145px 7%;
+}
+
+.introduction-inner {
+    max-width: 830px;
+    margin: auto;
+}
+
+.introduction p {
+    max-width: 680px;
+    margin: 28px auto 0;
+    color: var(--text);
+}
+
+.small-line {
+    width: 1px;
+    height: 65px;
+    background: var(--gold);
+    margin: 45px auto 0;
+}
+
+/* EDITORIAL IMAGE */
+
+.editorial-image {
+    margin: 0 7%;
+    position: relative;
+}
+
+.editorial-image img {
+    height: 580px;
+}
+
+.image-caption {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 1.6px;
+    padding-top: 18px;
+    color: #777B72;
+    text-transform: uppercase;
+}
+
+/* SPLIT SECTIONS */
+
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+}
+
+.split-image {
+    min-height: 650px;
+    height: 100%;
+}
+
+.split-content {
+    padding: 100px 13%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.split-content p {
+    max-width: 540px;
+}
+
+.perspective {
+    margin-top: 130px;
+    background: var(--stone);
+}
+
+.philosophy {
+    background: var(--forest);
+    color: var(--ivory);
+}
+
+.philosophy p {
+    color: #D7DED7;
+}
+
+/* APPROACH */
+
+.approach-header {
+    max-width: 760px;
+    margin-bottom: 75px;
+}
+
+.approach-header p {
+    max-width: 620px;
+    color: var(--text);
+}
+
+.approach-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 70px 45px;
+}
+
+.approach-item {
+    border-top: 1px solid #B39A6755;
+    padding-top: 20px;
+}
+
+.approach-item img {
+    height: 360px;
+    margin: 24px 0 28px;
+    transition: filter .5s;
+}
+
+.approach-item:hover img {
+    filter: brightness(1.07);
+}
+
+.item-number {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #8C7447;
+}
+
+.approach-item p {
+    color: var(--text);
+    margin-top: 17px;
+    max-width: 540px;
+}
+
+.statement {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3.3vw, 48px);
+    line-height: 1.45;
+    text-align: center;
+    max-width: 900px;
+    margin: 110px auto 0;
+}
+
+/* DEVELOPMENTS */
+
+.developments {
+    position: relative;
+    min-height: 680px;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    background: var(--forest);
+    color: white;
+}
+
+.developments > img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    z-index: -2;
+}
+
+.developments::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, #10241CE0, #10241C15);
+}
+
+.development-content {
+    max-width: 800px;
+    padding: 100px 8%;
+}
+
+.development-content p {
+    max-width: 520px;
+}
+
+/* BEYOND HANDOVER */
+
+.commitment {
+    background: var(--stone);
+    padding: 140px 7%;
+}
+
+.commitment-inner {
+    max-width: 780px;
+    margin: auto;
+    text-align: center;
+}
+
+.commitment p {
+    color: var(--text);
+}
+
+.commitment-signature {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 30px;
+    margin-top: 48px;
+    color: #8F784B;
+}
+
+/* PERSPECTIVES */
+
+.perspectives-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 35px;
+    margin-bottom: 55px;
+}
+
+.perspectives-heading p {
+    max-width: 500px;
+}
+
+.articles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.article-image { overflow: hidden; }
+
+.article img {
+    height: 270px;
+    transition: transform .7s;
+}
+
+.article:hover img {
+    transform: scale(1.04);
+}
+
+.article-category {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #8C7447;
+    margin: 25px 0 16px;
+    display: block;
+}
+
+.article h3 { font-size: 29px; }
+
+.article p {
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+.article button {
+    border: none;
+    border-bottom: 1px solid var(--gold);
+    background: none;
+    color: var(--forest);
+    font-size: 12px;
+    padding: 10px 0;
+    margin-top: 15px;
+}
+
+/* CLOSING */
+
+.closing {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--forest);
+    color: var(--ivory);
+}
+
+.closing img {
+    height: 100%;
+    min-height: 600px;
+}
+
+.closing-content {
+    padding: 100px 13%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.closing-content p {
+    color: #D7DED7;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--dark);
+    color: var(--ivory);
+    padding: 80px 7% 30px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 65px;
+}
+
+.footer-brand .logo {
+    color: #D8C49B;
+    font-size: 40px;
+}
+
+.footer-tagline {
+    font-family: var(--serif);
+    font-size: 24px;
+    margin-top: 25px;
+}
+
+.footer-heading {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin: 15px 0;
+    font-size: 13px;
+    color: #C2CCC4;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    border-top: 1px solid #FFFFFF25;
+    padding-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    color: #A4B1A8;
+    font-size: 11px;
+}
+
+/* DIALOGS */
+
+dialog {
+    width: min(620px, 92vw);
+    max-height: 85vh;
+    overflow: auto;
+    margin: auto;
+    padding: 50px;
+    border: 0;
+    background: var(--ivory);
+    color: var(--forest);
+}
+
+dialog::backdrop {
+    background: #10241CCC;
+    backdrop-filter: blur(5px);
+}
+
+.dialog-close {
+    float: right;
+    border: 0;
+    background: transparent;
+    color: var(--forest);
+    font-size: 28px;
+}
+
+dialog h2 {
+    font-size: 40px;
+    margin-bottom: 25px;
+}
+
+.form-field {
+    margin: 22px 0;
+}
+
+.form-field label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #B7B8AC;
+    background: transparent;
+    color: var(--forest);
+    border-radius: 0;
+    outline: none;
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+    border-color: var(--gold);
+}
+
+.submit-button {
+    background: var(--forest);
+    color: white;
+    border: none;
+    padding: 16px 25px;
+    font-size: 13px;
+}
+
+.form-note {
+    font-size: 12px;
+    color: #74796F;
+}
+
+#form-feedback {
+    font-size: 14px;
+    color: var(--forest);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+    .nav-links { gap: 16px; }
+    .nav-links a { font-size: 11px; }
+    .split-content { padding: 65px 9%; }
+    .split-image { min-height: 540px; }
+    .approach-item img { height: 280px; }
+    .article img { height: 210px; }
+}
+
+@media (max-width: 768px) {
+    .section { padding: 80px 0; }
+    .navbar { padding: 22px 6%; }
+
+    .logo {
+        font-size: 25px;
+        letter-spacing: 5px;
+    }
+
+    .logo span {
+        font-size: 7px;
+        letter-spacing: 4px;
+    }
+
+    .menu-toggle { display: block; }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 30px 7%;
+        background: var(--ivory);
+        color: var(--forest);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+    }
+
+    .nav-links.open { display: flex; }
+    .nav-links a { font-size: 15px; }
+    .hero { min-height: 92svh; }
+    .hero-content { padding: 140px 7% 85px; }
+    .hero h1 { font-size: clamp(54px, 12vw, 88px); }
+    .hero p { font-size: 16px; }
+    .hero-index { display: none; }
+    .introduction { padding: 85px 7%; }
+    .editorial-image img { height: 340px; }
+    .image-caption { font-size: 8px; }
+    .perspective { margin-top: 80px; }
+
+    .split, .closing {
+        grid-template-columns: 1fr;
+    }
+
+    .split-image {
+        height: 350px;
+        min-height: 0;
+    }
+
+    .split-content, .closing-content {
+        padding: 65px 7%;
+    }
+
+    .philosophy .split-image { order: -1; }
+
+    .approach-grid {
+        grid-template-columns: 1fr;
+        gap: 55px;
+    }
+
+    .approach-header { margin-bottom: 45px; }
+    .approach-item img { height: 320px; }
+    .statement { margin-top: 65px; }
+    .developments { min-height: 600px; }
+    .development-content { padding: 65px 7%; }
+    .commitment { padding: 85px 7%; }
+    .perspectives-heading { display: block; }
+
+    .articles {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .article img { height: 300px; }
+
+    .closing img {
+        height: 350px;
+        min-height: 0;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+    }
+
+    .footer-brand { grid-column: span 2; }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    dialog { padding: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .js .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+.logo .brand-image {
+    display: block;
+    width: clamp(140px, 18vw, 205px);
+    height: auto;
+}
+.footer-brand .logo .brand-image { width: clamp(185px, 25vw, 245px); }
+.navbar.scrolled .logo {
+    background: var(--forest);
+    border-radius: 4px;
+}
+</style>
 </head>
 
 <body>
 
-<!--
-ASSET DIRECTORY
-
-Save your uploaded official logo as:
-assets/goldin-logo.png
-
-Final photography filenames:
-assets/01-hero-malaysian-township.jpg
-assets/02-malay-family-home.jpg
-assets/03-family-breakfast.jpg
-assets/04-tropical-home.jpg
-assets/05-malaysian-architects.jpg
-assets/06-master-planning.jpg
-assets/07-family-living.jpg
-assets/08-engineering.jpg
-assets/09-mature-neighbourhood.jpg
-assets/10-development.jpg
-assets/11-development-streetscape.jpg
-assets/12-community-park.jpg
-assets/13-children-cycling.jpg
-assets/14-elderly-couple.jpg
-assets/15-perspective-landscape.jpg
-assets/16-perspective-design.jpg
-assets/17-perspective-blueprint.jpg
-assets/18-family-sunset.jpg
-
-Missing assets display labelled visual placeholders.
--->
+<!-- NAVIGATION -->
 
 <nav class="navbar" id="navbar">
-  <a class="brand" href="#home" aria-label="GOLDIN Development home">
-    <img src="assets/goldin-logo.png" alt="GOLDIN Development">
-    <div class="brand-fallback" hidden>
-      <svg viewBox="0 0 75 85" aria-hidden="true">
-        <path d="M5 77H70M16 73V40L25 34V73M31 73V22L40 15V73M46 73V6L68 21V36M46 42L68 55V73" fill="none" stroke="#D1B77F" stroke-width="6" stroke-linejoin="round"/>
-      </svg>
-      <div class="brand-name">GOLDIN<small>DEVELOPMENT</small></div>
-    </div>
-  </a>
 
-  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <a href="#home" class="logo" aria-label="GOLDIN Development home"><img class="brand-image" src="goldin-development-logo.png" width="2048" height="682" alt="GOLDIN Development"></a>
 
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#about">About GOLDIN</a></li>
-    <li><a href="#approach">Our Approach</a></li>
-    <li><a href="#developments">Developments</a></li>
-    <li><a href="#beyond">Beyond Handover</a></li>
-    <li><a href="#perspectives">Perspectives</a></li>
-    <li><a href="#contact" class="nav-contact">Get in Touch</a></li>
-  </ul>
+    <button class="menu-toggle" id="menuToggle"
+        aria-label="Toggle navigation"
+        aria-expanded="false">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About GOLDIN</a></li>
+        <li><a href="#approach">Our Approach</a></li>
+        <li><a href="#developments">Developments</a></li>
+        <li><a href="#beyond">Beyond Handover</a></li>
+        <li><a href="#perspectives">Perspectives</a></li>
+        <li><a href="#contact" class="nav-contact">Get in Touch</a></li>
+    </ul>
+
 </nav>
+
 
 <!-- 01 — HERO -->
 
 <header class="hero" id="home">
-  <div class="photo" data-photo="01"></div>
 
-  <div class="hero-content">
-    <span class="eyebrow gold">A longer view of development</span>
-    <h1>Built Beyond<br><em>Handover.</em></h1>
-    <p>Because what we build today becomes part of the way you live tomorrow.</p>
-    <a class="btn" href="#about">Discover GOLDIN <span>↓</span></a>
-  </div>
+    <img class="hero-image"
+        src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2400&q=90"
+        alt="Contemporary home surrounded by greenery">
 
-  <div class="hero-note">GOLDIN DEVELOPMENT / 01</div>
+    <div class="hero-content">
+
+        <span class="eyebrow">A longer view of development</span>
+
+        <h1>Built Beyond<br><em>Handover.</em></h1>
+
+        <p>
+            Because what we build today becomes part
+            of the way you live tomorrow.
+        </p>
+
+        <a class="btn" href="#about">
+            Discover GOLDIN <span>↓</span>
+        </a>
+
+    </div>
+
+    <div class="hero-index">
+        GOLDIN DEVELOPMENT &nbsp; / &nbsp; 01
+    </div>
+
 </header>
 
 <main>
 
 <!-- 02 — THE HUMAN CONNECTION -->
 
-<section class="intro" id="about">
-  <div class="intro-inner reveal">
-    <span class="eyebrow">It begins with life</span>
-    <h2>Life happens in<br>the places we build.</h2>
+<section class="introduction" id="about">
 
-    <p>A home is where mornings begin, families grow and the ordinary moments of everyday life gradually become the memories we hold closest.</p>
+    <div class="introduction-inner reveal">
 
-    <p>Beyond its walls, a neighbourhood becomes the setting for friendships, familiar faces and a growing sense of belonging, quietly shaping the way we experience the world around us.</p>
+        <span class="eyebrow">It begins with life</span>
 
-    <p>For us, understanding these moments is where meaningful development begins, because the places we create will ultimately become part of someone else's life.</p>
+        <h2>Life happens in<br>the places we build.</h2>
 
-    <div class="small-line"></div>
-  </div>
+        <p>
+            A home is where mornings begin, families grow
+            and the ordinary moments of everyday life
+            gradually become the memories we hold closest.
+        </p>
+
+        <p>
+            Beyond its walls, a neighbourhood becomes the
+            setting for friendships, familiar faces and a
+            growing sense of belonging, quietly shaping
+            the way we experience the world around us.
+        </p>
+
+        <p>
+            For us, understanding these moments is where
+            meaningful development begins, because the
+            places we create will ultimately become part
+            of someone else's life.
+        </p>
+
+        <div class="small-line"></div>
+
+    </div>
+
 </section>
 
-<div class="editorial-pair reveal">
-  <div class="photo" data-photo="02"></div>
-  <div class="photo" data-photo="03"></div>
+<div class="editorial-image reveal">
+
+    <img
+        src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85"
+        alt="A welcoming residential living space filled with natural light"
+        loading="lazy">
+
+    <div class="image-caption">
+        <span>Life within the spaces we create</span>
+        <span>01 / GOLDIN</span>
+    </div>
+
 </div>
 
-<div class="editorial-caption">Life within the spaces we create</div>
 
 <!-- 03 — A DIFFERENT PERSPECTIVE -->
 
 <section class="split perspective">
-  <div class="photo" data-photo="04"></div>
 
-  <div class="split-content reveal">
-    <span class="eyebrow">A different perspective</span>
+    <img class="split-image"
+        src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85"
+        alt="Thoughtfully designed contemporary home interior"
+        loading="lazy">
 
-    <h2>What makes a development truly good?</h2>
+    <div class="split-content reveal">
 
-    <p>At GOLDIN, we believe the true value of a development reveals itself over time, in how naturally a space accommodates everyday routines, how comfortably a neighbourhood grows with its community and how well the decisions made today continue to serve the needs of tomorrow.</p>
+        <span class="eyebrow">A different perspective</span>
 
-    <p>It is this understanding that shapes the way we think, the choices we make and ultimately, the places we create.</p>
-  </div>
+        <h2>What makes a development truly good?</h2>
+
+        <p>
+            At GOLDIN, we believe the true value of a
+            development reveals itself over time, in how
+            naturally a space accommodates everyday routines,
+            how comfortably a neighbourhood grows with its
+            community and how well the decisions made today
+            continue to serve the needs of tomorrow.
+        </p>
+
+        <p>
+            It is this understanding that shapes the way
+            we think, the choices we make and ultimately,
+            the places we create.
+        </p>
+
+    </div>
+
 </section>
+
 
 <!-- 04 — OUR PHILOSOPHY -->
 
-<section class="split philosophy dark">
-  <div class="split-content reveal">
-    <span class="eyebrow gold">Our philosophy</span>
+<section class="split philosophy">
 
-    <h2>Good development begins with better thinking.</h2>
+    <div class="split-content reveal">
 
-    <p>We believe thoughtful development is about finding the right balance between design and practicality, ambition and responsibility, as well as the needs of today and the possibilities of tomorrow.</p>
+        <span class="eyebrow gold">Our philosophy</span>
 
-    <p>Rather than simply asking what we can build, we begin by asking what would make life better for the people we are building for.</p>
+        <h2>Good development begins with better thinking.</h2>
 
-    <div>
-      <a class="btn gold" href="#approach">The GOLDIN Approach <span>↓</span></a>
+        <p>
+            We believe thoughtful development is about
+            finding the right balance between design and
+            practicality, ambition and responsibility,
+            as well as the needs of today and the
+            possibilities of tomorrow.
+        </p>
+
+        <p>
+            Rather than simply asking what we can build,
+            we begin by asking what would make life better
+            for the people we are building for.
+        </p>
+
+        <div>
+            <a href="#approach" class="btn gold">
+                The GOLDIN Approach <span>↓</span>
+            </a>
+        </div>
+
     </div>
-  </div>
 
-  <div class="photo" data-photo="05"></div>
+    <img class="split-image"
+        src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85"
+        alt="Considered materials and architectural details"
+        loading="lazy">
+
 </section>
+
 
 <!-- 05 — THE GOLDIN APPROACH -->
 
 <section class="section" id="approach">
-  <div class="container">
 
-    <div class="approach-heading reveal">
-      <span class="eyebrow">The GOLDIN approach</span>
+    <div class="container">
 
-      <h2>Thoughtfulness,<br>built into every detail.</h2>
+        <div class="approach-header reveal">
 
-      <p>From the way a neighbourhood is planned to the smallest details within a home, every decision has the potential to influence how people experience their surroundings.</p>
+            <span class="eyebrow">The GOLDIN approach</span>
 
-      <p>Some of these considerations are immediately visible, while others quietly contribute to the comfort, convenience and functionality of everyday life, often without anyone realising the thought that went into them.</p>
+            <h2>Thoughtfulness,<br>built into every detail.</h2>
+
+            <p>
+                From the way a neighbourhood is planned
+                to the smallest details within a home,
+                every decision has the potential to
+                influence how people experience
+                their surroundings.
+            </p>
+
+            <p>
+                Some of these considerations are immediately
+                visible, while others quietly contribute to
+                the comfort, convenience and functionality
+                of everyday life, often without anyone
+                realising the thought that went into them.
+            </p>
+
+        </div>
+
+        <div class="approach-grid">
+
+            <article class="approach-item reveal">
+
+                <span class="item-number">
+                    01 / MASTER PLANNING
+                </span>
+
+                <img
+                    src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=85"
+                    alt="Natural landscape and greenery"
+                    loading="lazy">
+
+                <h3>Seeing the bigger picture.</h3>
+
+                <p>
+                    We consider how homes, streets,
+                    landscapes and shared spaces come
+                    together to create a neighbourhood
+                    that feels connected, purposeful and
+                    naturally integrated into its surroundings.
+                </p>
+
+            </article>
+
+            <article class="approach-item reveal">
+
+                <span class="item-number">
+                    02 / PURPOSEFUL DESIGN
+                </span>
+
+                <img
+                    src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85"
+                    alt="Functional and inviting home interior"
+                    loading="lazy">
+
+                <h3>Designing around real life.</h3>
+
+                <p>
+                    By understanding the way people move,
+                    live and interact with their spaces,
+                    we seek to create environments that
+                    are as practical to live in as they
+                    are pleasing to experience.
+                </p>
+
+            </article>
+
+            <article class="approach-item reveal">
+
+                <span class="item-number">
+                    03 / ENGINEERING &amp; QUALITY
+                </span>
+
+                <img
+                    src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=85"
+                    alt="Architectural design and engineering process"
+                    loading="lazy">
+
+                <h3>Considering what lies beneath.</h3>
+
+                <p>
+                    Behind every finished surface are
+                    decisions that influence the quality,
+                    performance and longevity of a development,
+                    which is why we believe the things people
+                    may never see are just as important
+                    as those they do.
+                </p>
+
+            </article>
+
+            <article class="approach-item reveal">
+
+                <span class="item-number">
+                    04 / LONG-TERM THINKING
+                </span>
+
+                <img
+                    src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85"
+                    alt="Residential architecture with landscaped surroundings"
+                    loading="lazy">
+
+                <h3>Thinking further ahead.</h3>
+
+                <p>
+                    As homes age and communities evolve,
+                    we consider how the places we create
+                    can continue to serve their purpose,
+                    remain relevant and be appreciated
+                    for the years to come.
+                </p>
+
+            </article>
+
+        </div>
+
+        <div class="statement reveal">
+            Better living is rarely the result of one
+            extraordinary feature, but the culmination
+            of many thoughtful decisions working together.
+        </div>
+
     </div>
 
-    <div class="approach-grid">
-
-      <article class="approach-item reveal">
-        <span class="item-number">01 / MASTER PLANNING</span>
-        <div class="photo" data-photo="06"></div>
-        <h3>Seeing the bigger picture.</h3>
-        <p>We consider how homes, streets, landscapes and shared spaces come together to create a neighbourhood that feels connected, purposeful and naturally integrated into its surroundings.</p>
-      </article>
-
-      <article class="approach-item reveal">
-        <span class="item-number">02 / PURPOSEFUL DESIGN</span>
-        <div class="photo" data-photo="07"></div>
-        <h3>Designing around real life.</h3>
-        <p>By understanding the way people move, live and interact with their spaces, we seek to create environments that are as practical to live in as they are pleasing to experience.</p>
-      </article>
-
-      <article class="approach-item reveal">
-        <span class="item-number">03 / ENGINEERING &amp; QUALITY</span>
-        <div class="photo" data-photo="08"></div>
-        <h3>Considering what lies beneath.</h3>
-        <p>Behind every finished surface are decisions that influence the quality, performance and longevity of a development, which is why we believe the things people may never see are just as important as those they do.</p>
-      </article>
-
-      <article class="approach-item reveal">
-        <span class="item-number">04 / LONG-TERM THINKING</span>
-        <div class="photo" data-photo="09"></div>
-        <h3>Thinking further ahead.</h3>
-        <p>As homes age and communities evolve, we consider how the places we create can continue to serve their purpose, remain relevant and be appreciated for the years to come.</p>
-      </article>
-
-    </div>
-
-    <div class="statement reveal">
-      Better living is rarely the result of one extraordinary feature, but the culmination of many thoughtful decisions working together.
-    </div>
-
-  </div>
 </section>
+
 
 <!-- 06 — OUR DEVELOPMENTS -->
 
 <section class="developments" id="developments">
-  <div class="photo" data-photo="10"></div>
 
-  <div class="development-content reveal">
-    <span class="eyebrow gold">Our developments</span>
-    <h2>Different places.<br>A shared purpose.</h2>
+    <img
+        src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2200&q=90"
+        alt="Illustrative contemporary residential development"
+        loading="lazy">
 
-    <p>Every development presents a new opportunity to put our beliefs into practice, responding to the unique character of its location, the needs of its future residents and the possibilities of what it could become.</p>
+    <div class="development-content reveal">
 
-    <button class="btn gold" data-dialog="projectDialog">Explore Our Developments <span>↗</span></button>
-  </div>
+        <span class="eyebrow gold">Our developments</span>
+
+        <h2>Different places.<br>A shared purpose.</h2>
+
+        <p>
+            Every development presents a new opportunity
+            to put our beliefs into practice, responding
+            to the unique character of its location,
+            the needs of its future residents and the
+            possibilities of what it could become.
+        </p>
+
+        <button class="btn gold" data-dialog="projectDialog">
+            Explore Our Developments <span>↗</span>
+        </button>
+
+    </div>
+
 </section>
 
-<div class="project-strip">
-  <div class="photo" data-photo="11"></div>
-  <div class="project-strip-text">
-    <span class="eyebrow gold">Our portfolio</span>
-    <h3>Discover our developments.</h3>
-    <button class="btn gold" data-dialog="projectDialog">View portfolio <span>↗</span></button>
-  </div>
-</div>
 
 <!-- 07 — BEYOND HANDOVER -->
 
 <section class="commitment" id="beyond">
-  <div class="commitment-inner reveal">
-    <span class="eyebrow">Our commitment</span>
 
-    <h2>Handover is where<br>a different story begins.</h2>
+    <div class="commitment-inner reveal">
 
-    <p>For a developer, the completion of a project represents an important milestone, but for the people receiving their keys, it marks the beginning of something entirely different.</p>
+        <span class="eyebrow">Our commitment</span>
 
-    <p>As homes are lived in, families grow and neighbourhoods mature, the decisions made throughout the development process begin to reveal their true significance.</p>
-  </div>
+        <h2>Handover is where<br>a different story begins.</h2>
 
-  <div class="community-gallery reveal">
-    <div class="photo" data-photo="12"></div>
-    <div class="photo" data-photo="13"></div>
-    <div class="photo" data-photo="14"></div>
-  </div>
+        <p>
+            For a developer, the completion of a project
+            represents an important milestone, but for
+            the people receiving their keys, it marks
+            the beginning of something entirely different.
+        </p>
 
-  <div class="commitment-inner reveal" style="margin-top:55px">
-    <p>This is why we believe our responsibility as a developer begins with understanding the life of a development beyond its completion, allowing that understanding to guide us from the very first stages of planning.</p>
+        <p>
+            As homes are lived in, families grow and
+            neighbourhoods mature, the decisions made
+            throughout the development process begin
+            to reveal their true significance.
+        </p>
 
-    <p>For us, Built Beyond Handover is more than a statement of what we believe in; it is a reminder of who we are building for and why the choices we make today matter long after our work is done.</p>
+        <p>
+            This is why we believe our responsibility
+            as a developer begins with understanding
+            the life of a development beyond its completion,
+            allowing that understanding to guide us from
+            the very first stages of planning.
+        </p>
 
-    <div class="small-line"></div>
-    <div class="commitment-signature">Built Beyond Handover.</div>
-  </div>
+        <p>
+            For us, Built Beyond Handover is more than
+            a statement of what we believe in; it is a
+            reminder of who we are building for and why
+            the choices we make today matter long after
+            our work is done.
+        </p>
+
+        <div class="small-line"></div>
+
+        <div class="commitment-signature">
+            Built Beyond Handover.
+        </div>
+
+    </div>
+
 </section>
 
-<!-- 08 — GOLDIN PERSPECTIVES -->
+
+<!-- 08 — PERSPECTIVES -->
 
 <section class="section" id="perspectives">
-  <div class="container">
 
-    <div class="perspectives-heading reveal">
-      <div>
-        <span class="eyebrow">GOLDIN Perspectives</span>
-        <h2>Beyond the blueprint.</h2>
-      </div>
-      <p>A closer look at the thinking, considerations and decisions that shape the places we build, inviting you to see property development a little differently.</p>
+    <div class="container">
+
+        <div class="perspectives-heading reveal">
+
+            <div>
+                <span class="eyebrow">GOLDIN perspectives</span>
+                <h2>Beyond the blueprint.</h2>
+            </div>
+
+            <p>
+                A closer look at the thinking, considerations
+                and decisions that shape the places we build,
+                inviting you to see property development
+                a little differently.
+            </p>
+
+        </div>
+
+        <div class="articles">
+
+            <article class="article reveal">
+
+                <div class="article-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=900&q=85"
+                        alt="Established green landscape"
+                        loading="lazy">
+                </div>
+
+                <span class="article-category">
+                    Perspectives / 01
+                </span>
+
+                <h3>What makes a neighbourhood age well?</h3>
+
+                <p>
+                    Looking beyond the day a development
+                    is completed to consider the years
+                    that follow.
+                </p>
+
+                <button data-article="0">
+                    Read perspective ↗
+                </button>
+
+            </article>
+
+            <article class="article reveal">
+
+                <div class="article-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&w=900&q=85"
+                        alt="Natural light in a residential interior"
+                        loading="lazy">
+                </div>
+
+                <span class="article-category">
+                    Design / 02
+                </span>
+
+                <h3>The details that quietly shape everyday life.</h3>
+
+                <p>
+                    Exploring the often overlooked decisions
+                    that make a home more enjoyable to live in.
+                </p>
+
+                <button data-article="1">
+                    Read perspective ↗
+                </button>
+
+            </article>
+
+            <article class="article reveal">
+
+                <div class="article-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=85"
+                        alt="Architectural planning and design"
+                        loading="lazy">
+                </div>
+
+                <span class="article-category">
+                    Development / 03
+                </span>
+
+                <h3>The thinking behind the blueprint.</h3>
+
+                <p>
+                    Understanding the questions that come
+                    before the first lines are drawn.
+                </p>
+
+                <button data-article="2">
+                    Read perspective ↗
+                </button>
+
+            </article>
+
+        </div>
+
     </div>
 
-    <div class="articles">
-
-      <article class="article reveal">
-        <div class="photo" data-photo="15"></div>
-        <span class="article-category">PERSPECTIVES / 01</span>
-        <h3>What makes a neighbourhood age well?</h3>
-        <p>Looking beyond the day a development is completed to consider the years that follow.</p>
-        <button data-article="0">Read perspective ↗</button>
-      </article>
-
-      <article class="article reveal">
-        <div class="photo" data-photo="16"></div>
-        <span class="article-category">DESIGN / 02</span>
-        <h3>The details that quietly shape everyday life.</h3>
-        <p>Exploring the often overlooked decisions that make a home more enjoyable to live in.</p>
-        <button data-article="1">Read perspective ↗</button>
-      </article>
-
-      <article class="article reveal">
-        <div class="photo" data-photo="17"></div>
-        <span class="article-category">DEVELOPMENT / 03</span>
-        <h3>The thinking behind the blueprint.</h3>
-        <p>Understanding the questions that come before the first lines are drawn.</p>
-        <button data-article="2">Read perspective ↗</button>
-      </article>
-
-    </div>
-  </div>
 </section>
+
 
 <!-- 09 — THE CLOSING CHAPTER -->
 
-<section class="closing dark" id="contact">
+<section class="closing" id="contact">
 
-  <div class="photo" data-photo="18"></div>
+    <img
+        src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85"
+        alt="A welcoming home in a landscaped setting"
+        loading="lazy">
 
-  <div class="closing-content reveal">
-    <span class="eyebrow gold">Looking forward</span>
-    <h2>For all that life<br>is yet to become.</h2>
+    <div class="closing-content reveal">
 
-    <p>The future is shaped by the decisions we make today, and we believe the places we build should make that future a little better for everyone who calls them home.</p>
+        <span class="eyebrow gold">Looking forward</span>
 
-    <p>As we continue our journey, we look forward to creating more meaningful places, building lasting relationships and discovering better possibilities for the way we live.</p>
+        <h2>For all that life<br>is yet to become.</h2>
 
-    <button class="btn gold" data-dialog="contactDialog">Connect with GOLDIN <span>↗</span></button>
-  </div>
+        <p>
+            The future is shaped by the decisions we make
+            today, and we believe the places we build
+            should make that future a little better for
+            everyone who calls them home.
+        </p>
+
+        <p>
+            As we continue our journey, we look forward
+            to creating more meaningful places, building
+            lasting relationships and discovering better
+            possibilities for the way we live.
+        </p>
+
+        <button class="btn gold" data-dialog="contactDialog">
+            Connect with GOLDIN <span>↗</span>
+        </button>
+
+    </div>
+
 </section>
 
 </main>
 
+
 <!-- FOOTER -->
 
 <footer>
-  <div class="footer-grid">
 
-    <div class="footer-brand">
-      <a class="brand" href="#home">
-        <img src="assets/goldin-logo.png" alt="GOLDIN Development">
-        <div class="brand-fallback" hidden>
-          <svg viewBox="0 0 75 85" aria-hidden="true">
-            <path d="M5 77H70M16 73V40L25 34V73M31 73V22L40 15V73M46 73V6L68 21V36M46 42L68 55V73" fill="none" stroke="#D1B77F" stroke-width="6" stroke-linejoin="round"/>
-          </svg>
-          <div class="brand-name">GOLDIN<small>DEVELOPMENT</small></div>
+    <div class="footer-grid">
+
+        <div class="footer-brand">
+
+            <a class="logo" href="#home"><img class="brand-image" src="goldin-development-logo.png" width="2048" height="682" alt="GOLDIN Development"></a>
+
+            <div class="footer-tagline">
+                Built Beyond Handover.
+            </div>
+
+            <p style="max-width:330px;font-size:14px;color:#A4B1A8;">
+                Thoughtfully developed for the way
+                life unfolds, today, tomorrow and
+                for the years to come.
+            </p>
+
         </div>
-      </a>
 
-      <div class="footer-tagline">Built Beyond Handover.</div>
-      <p style="max-width:330px;font-size:14px;color:#A4B1A8">Thoughtfully developed for the way life unfolds, today, tomorrow and for the years to come.</p>
+        <div>
+
+            <div class="footer-heading">Discover</div>
+
+            <ul class="footer-links">
+                <li><a href="#about">About GOLDIN</a></li>
+                <li><a href="#approach">Our Approach</a></li>
+                <li><a href="#developments">Our Developments</a></li>
+                <li><a href="#beyond">Beyond Handover</a></li>
+                <li><a href="#perspectives">Perspectives</a></li>
+            </ul>
+
+        </div>
+
+        <div>
+
+            <div class="footer-heading">Connect</div>
+
+            <ul class="footer-links">
+                <li><a href="#contact">General Enquiries</a></li>
+                <li><a href="#contact">Property Enquiries</a></li>
+                <li><a href="#contact">Land Opportunities</a></li>
+                <li><a href="#contact">Strategic Partnerships</a></li>
+            </ul>
+
+        </div>
+
     </div>
 
-    <div>
-      <div class="footer-heading">Discover</div>
-      <ul class="footer-links">
-        <li><a href="#about">About GOLDIN</a></li>
-        <li><a href="#approach">Our Approach</a></li>
-        <li><a href="#developments">Our Developments</a></li>
-        <li><a href="#beyond">Beyond Handover</a></li>
-        <li><a href="#perspectives">Perspectives</a></li>
-      </ul>
+    <div class="footer-bottom">
+
+        <span>
+            © <span id="currentYear">2026</span>
+            GOLDIN Development. All rights reserved.
+        </span>
+
+        <span>Corporate website concept</span>
+
+        <a href="#home">Back to top ↑</a>
+
     </div>
 
-    <div>
-      <div class="footer-heading">Connect</div>
-      <ul class="footer-links">
-        <li><a href="#contact" data-interest="General enquiry">General Enquiries</a></li>
-        <li><a href="#contact" data-interest="Property enquiry">Property Enquiries</a></li>
-        <li><a href="#contact" data-interest="Land opportunities">Land Opportunities</a></li>
-        <li><a href="#contact" data-interest="Strategic partnerships">Strategic Partnerships</a></li>
-      </ul>
-    </div>
-
-  </div>
-
-  <div class="footer-bottom">
-    <span>© <span id="year">2026</span> GOLDIN Development. All rights reserved.</span>
-    <span>Corporate website concept</span>
-    <a href="#home">Back to top ↑</a>
-  </div>
-<p style="padding:0 5%;font-size:.75rem;color:#eee">AI-generated imagery is illustrative.</p>
 </footer>
 
-<!-- DEVELOPMENT PORTFOLIO -->
+
+<!-- PROJECT DIALOG -->
 
 <dialog id="projectDialog" aria-labelledby="projectTitle">
-  <button class="close" data-close aria-label="Close">×</button>
-  <span class="eyebrow">Our developments</span>
-  <h2 id="projectTitle">Places with purpose.</h2>
 
-  <p>Discover the thinking behind our developments and the possibilities they hold for the people who will one day call them home.</p>
+    <button class="dialog-close" data-close
+        aria-label="Close">×</button>
 
-  <p class="note">Actual GOLDIN development names, locations, project information and photography will be featured here.</p>
+    <span class="eyebrow">Our developments</span>
 
-  <button class="btn" data-close>Continue Exploring</button>
+    <h2 id="projectTitle">Places with purpose.</h2>
+
+    <img
+        src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=85"
+        alt="Illustrative residential architecture"
+        style="height:250px;"
+        loading="lazy">
+
+    <p>
+        Discover the thinking behind our developments
+        and the possibilities they hold for the people
+        who will one day call them home.
+    </p>
+
+    <p class="form-note">
+        Project portfolio placeholder — actual GOLDIN
+        project details and photography to be added.
+    </p>
+
+    <button class="btn" data-close>
+        Continue Exploring
+    </button>
+
 </dialog>
 
-<!-- EDITORIAL ARTICLE -->
+
+<!-- ARTICLE DIALOG -->
 
 <dialog id="articleDialog" aria-labelledby="articleTitle">
-  <button class="close" data-close aria-label="Close">×</button>
-  <span class="eyebrow">GOLDIN Perspectives</span>
-  <h2 id="articleTitle"></h2>
-  <div id="articleBody"></div>
-  <button class="btn" data-close>Back to Perspectives</button>
+
+    <button class="dialog-close" data-close
+        aria-label="Close">×</button>
+
+    <span class="eyebrow">GOLDIN Perspectives</span>
+
+    <h2 id="articleTitle"></h2>
+
+    <div id="articleBody"></div>
+
+    <button class="btn" data-close>
+        Back to Perspectives
+    </button>
+
 </dialog>
 
-<!-- CONTACT -->
+
+<!-- CONTACT DIALOG -->
 
 <dialog id="contactDialog" aria-labelledby="contactTitle">
-  <button class="close" data-close aria-label="Close">×</button>
-  <span class="eyebrow">Get in touch</span>
-  <h2 id="contactTitle">Good things begin with a conversation.</h2>
-  <p>Tell us what you have in mind and let's explore the possibilities together.</p>
 
-  <form id="enquiryForm">
-    <div class="form-field">
-      <label for="name">Your name</label>
-      <input id="name" name="name" required autocomplete="name">
-    </div>
+    <button class="dialog-close" data-close
+        aria-label="Close">×</button>
 
-    <div class="form-field">
-      <label for="email">Email address</label>
-      <input id="email" name="email" type="email" required autocomplete="email">
-    </div>
+    <span class="eyebrow">Get in touch</span>
 
-    <div class="form-field">
-      <label for="phone">Contact number (optional)</label>
-      <input id="phone" name="phone" type="tel" autocomplete="tel">
-    </div>
+    <h2 id="contactTitle">
+        Good things begin with a conversation.
+    </h2>
 
-    <div class="form-field">
-      <label for="interest">Nature of enquiry</label>
-      <select id="interest" name="interest">
-        <option>General enquiry</option>
-        <option>Property enquiry</option>
-        <option>Land opportunities</option>
-        <option>Strategic partnerships</option>
-        <option>Other</option>
-      </select>
-    </div>
+    <p>
+        Tell us what you have in mind and let's
+        explore the possibilities together.
+    </p>
 
-    <div class="form-field">
-      <label for="message">Your message</label>
-      <textarea id="message" name="message" rows="4" required></textarea>
-    </div>
+    <form id="enquiryForm">
 
-    <button class="submit" type="submit">Submit Enquiry ↗</button>
+        <div class="form-field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" required>
+        </div>
 
-    <p class="note">Demonstration form. No information will be transmitted.</p>
-    <p id="formFeedback" role="status"></p>
-  </form>
+        <div class="form-field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" required>
+        </div>
+
+        <div class="form-field">
+            <label for="phone">Contact number (optional)</label>
+            <input id="phone" name="phone" type="tel">
+        </div>
+
+        <div class="form-field">
+            <label for="interest">Nature of enquiry</label>
+            <select id="interest" name="interest">
+                <option>General enquiry</option>
+                <option>Property enquiry</option>
+                <option>Land and development opportunities</option>
+                <option>Strategic partnerships</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="form-field">
+            <label for="message">Your message</label>
+            <textarea id="message" name="message"
+                rows="4" required></textarea>
+        </div>
+
+        <button class="submit-button" type="submit">
+            Submit Enquiry ↗
+        </button>
+
+        <p class="form-note">
+            This is a demonstration form.
+            No information will be transmitted.
+        </p>
+
+        <p id="form-feedback" role="status"></p>
+
+    </form>
+
 </dialog>
 
-<script src="script.js" defer></script>
+
+<script>
+
+/* NAVIGATION */
+
+const navbar = document.getElementById('navbar');
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+function updateNavbar() {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+}
+
+window.addEventListener('scroll', updateNavbar, {
+    passive: true
+});
+
+updateNavbar();
+
+menuToggle.addEventListener('click', () => {
+
+    const isOpen = navLinks.classList.toggle('open');
+
+    menuToggle.textContent = isOpen ? '×' : '☰';
+
+    menuToggle.setAttribute(
+        'aria-expanded',
+        String(isOpen)
+    );
+
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+
+    link.addEventListener('click', () => {
+
+        navLinks.classList.remove('open');
+
+        menuToggle.textContent = '☰';
+
+        menuToggle.setAttribute(
+            'aria-expanded', 'false'
+        );
+
+    });
+
+});
+
+
+/* SCROLL REVEAL */
+
+if ('IntersectionObserver' in window) {
+
+    document.documentElement.classList.add('js');
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add('visible');
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.08
+    });
+
+    document.querySelectorAll('.reveal').forEach(element => {
+        observer.observe(element);
+    });
+
+}
+
+
+/* DIALOGS */
+
+document.querySelectorAll('[data-dialog]').forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        const dialog = document.getElementById(
+            button.dataset.dialog
+        );
+
+        dialog.showModal();
+
+    });
+
+});
+
+document.querySelectorAll('[data-close]').forEach(button => {
+
+    button.addEventListener('click', () => {
+        button.closest('dialog').close();
+    });
+
+});
+
+
+/* EDITORIAL ARTICLES */
+
+const articles = [
+
+    {
+        title: 'What makes a neighbourhood age well?',
+
+        paragraphs: [
+
+            'A neighbourhood is never quite the same place it was on the day it was completed, as trees mature, families settle in and the everyday relationships between residents gradually shape its character.',
+
+            'Thoughtful planning means considering these changes from the beginning, recognising that the quality of a place depends not only on how it looks when it is new, but also on how comfortably it accommodates the passage of time.',
+
+            'At GOLDIN, this perspective encourages us to consider how the decisions we make today might continue to benefit the people who live there tomorrow.'
+
+        ]
+    },
+
+    {
+        title: 'The details that quietly shape everyday life.',
+
+        paragraphs: [
+
+            'The way natural light enters a room, the relationship between spaces and the ease with which people move through a home are all considerations that quietly influence the experience of everyday living.',
+
+            'Individually, these details may seem insignificant, yet together they can make the difference between a home that simply looks beautiful and one that feels genuinely comfortable to live in.',
+
+            'We believe the most meaningful design decisions are often the ones that make life easier without drawing attention to themselves.'
+
+        ]
+    },
+
+    {
+        title: 'The thinking behind the blueprint.',
+
+        paragraphs: [
+
+            'Every development begins long before a blueprint takes shape, with questions about people, place and purpose, as well as the possibilities and limitations of the land itself.',
+
+            'Understanding these considerations allows us to approach planning and design with greater intention, ensuring that decisions are guided by more than appearance alone.',
+
+            'The value of a blueprint lies not only in what it shows, but also in the thinking that brought it into being and the lives it will eventually help shape.'
+
+        ]
+    }
+
+];
+
+document.querySelectorAll('[data-article]').forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        const article = articles[
+            Number(button.dataset.article)
+        ];
+
+        document.getElementById('articleTitle').textContent =
+            article.title;
+
+        const articleBody = document.getElementById(
+            'articleBody'
+        );
+
+        articleBody.replaceChildren();
+
+        article.paragraphs.forEach(text => {
+
+            const paragraph = document.createElement('p');
+
+            paragraph.textContent = text;
+
+            articleBody.appendChild(paragraph);
+
+        });
+
+        document.getElementById('articleDialog').showModal();
+
+    });
+
+});
+
+
+/* DEMONSTRATION ENQUIRY FORM */
+
+document.getElementById('enquiryForm')
+    .addEventListener('submit', event => {
+
+        event.preventDefault();
+
+        document.getElementById('form-feedback').textContent =
+            'Thank you for exploring our website. This is a demonstration, so your enquiry has not been transmitted.';
+
+    });
+
+
+/* COPYRIGHT YEAR */
+
+document.getElementById('currentYear').textContent =
+    new Date().getFullYear();
+
+</script>
+
 </body>
 </html>
